@@ -7,9 +7,14 @@ pipeline {
         MLFLOW_TRACKING_URI = 'http://127.0.0.1:5001'
         DOCKER_IMAGE = 'student-internship-mlops:latest'
         DOCKER_CONTAINER = 'student-internship-app'
+
+        // Fix MLflow Unicode encoding error
+        PYTHONIOENCODING = 'utf-8'
+        PYTHONUTF8 = '1'
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Getting project from GitHub...'
